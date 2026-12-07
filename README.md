@@ -1,2 +1,2 @@
 # Tadabbur.id
-website mushaf Al Qur'an dan terjemahannya yang bisa diakses setiap saat
+website mushaf digital dan terjemah disertai kitab tafsir
