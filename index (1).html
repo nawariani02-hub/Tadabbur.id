@@ -1,0 +1,542 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tadabbur: Mushaf, Tafsir Klasik &amp; Tema Al-Qur'an</title>
+<meta name="description" content="Mushaf digital dengan teks dan terjemah Kemenag, tafsir klasik (Jalalain, Ibnu Katsir, dll.), hadits terkait, dan ayat berdasarkan tema.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#faf8f3;--card:#fff;--ink:#222;--muted:#6b6b6b;--accent:#0f6b4f;--gold:#b8893a;--line:#e6e1d3;--soft:#eef6f2;--hero1:#0b4a37;--hero2:#0f6b4f}
+:root[data-theme="dark"]{--bg:#0f1311;--card:#181e1b;--ink:#ece9e1;--muted:#9aa39e;--accent:#4cc79b;--gold:#d9b25f;--line:#2a3430;--soft:#1d2723;--hero1:#07261d;--hero2:#0d4a38}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,system-ui,sans-serif;line-height:1.6}
+a{color:var(--accent);text-decoration:none}
+header{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--card) 88%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.bar{max-width:980px;margin:auto;padding:10px 16px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.brand{font-family:Fraunces,serif;font-weight:700;color:var(--accent);font-size:1.25rem;margin-right:auto;display:flex;gap:8px;align-items:baseline}
+.brand small{font-family:Amiri,serif;font-size:1.3rem;color:var(--gold)}
+nav{display:flex;gap:2px;flex-wrap:wrap}
+nav a{padding:4px 11px;border-radius:99px;color:var(--ink);font-size:.92rem}
+nav a.on{background:var(--soft);color:var(--accent);font-weight:600}
+main{max-width:980px;margin:auto;padding:16px}
+input[type=search],select{padding:9px 13px;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);font:inherit;max-width:100%}
+button{cursor:pointer;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:12px;padding:6px 12px;font:inherit}
+button:hover{border-color:var(--accent)}
+.btn{display:inline-block;padding:11px 22px;border-radius:99px;font-weight:600;border:0}
+.btn.gold{background:var(--gold);color:#1b1405}
+.btn.ghost{border:1px solid rgba(255,255,255,.45);color:#fff}
+.hero{position:relative;overflow:hidden;border-radius:26px;margin:6px 0 22px;padding:54px 24px 46px;text-align:center;color:#f4efe2;
+ background:radial-gradient(1200px 400px at 50% -10%,rgba(217,178,95,.28),transparent 60%),linear-gradient(160deg,var(--hero1),var(--hero2))}
+.hero::before{content:"";position:absolute;inset:0;opacity:.9;pointer-events:none;
+ background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='90' height='90' viewBox='0 0 90 90'%3E%3Cg fill='none' stroke='%23ffffff' stroke-opacity='.09' stroke-width='1'%3E%3Crect x='22' y='22' width='46' height='46'/%3E%3Crect x='22' y='22' width='46' height='46' transform='rotate(45 45 45)'/%3E%3Ccircle cx='45' cy='45' r='9'/%3E%3C/g%3E%3C/svg%3E")}
+.hero>*{position:relative}
+.hero-ar{font-family:Amiri,serif;font-size:clamp(3.4rem,11vw,6rem);line-height:1.1;color:var(--gold);text-shadow:0 2px 24px rgba(0,0,0,.35)}
+.hero h1{font-family:Fraunces,serif;font-weight:700;font-size:clamp(1.7rem,5vw,2.6rem);margin:.1em 0 .2em;letter-spacing:.01em}
+.hero p{max-width:560px;margin:0 auto 22px;opacity:.88}
+.hero form{display:flex;gap:8px;max-width:520px;margin:0 auto 18px}
+.hero form input{flex:1;border-radius:99px;border:0;padding:12px 18px;background:rgba(255,255,255,.95);color:#222}
+.hero form button{border-radius:99px;background:var(--gold);border:0;color:#1b1405;font-weight:600;padding:0 20px}
+.cta{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px;margin:0 0 22px}
+.stat{text-align:center;padding:14px 8px;border:1px solid var(--line);border-radius:16px;background:var(--card)}
+.stat b{display:block;font-family:Fraunces,serif;font-size:1.6rem;color:var(--accent)}
+.stat span{font-size:.8rem;color:var(--muted)}
+.sec-title{font-family:Fraunces,serif;font-size:1.25rem;margin:26px 0 10px}
+.feat{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}
+.feat a{display:block;padding:18px;border:1px solid var(--line);border-radius:18px;background:var(--card);color:var(--ink);transition:.15s}
+.feat a:hover{transform:translateY(-2px);border-color:var(--gold)}
+.feat .ic{font-size:1.6rem}
+.feat b{display:block;margin:6px 0 2px}
+.feat span{color:var(--muted);font-size:.88rem}
+.resume{display:flex;gap:12px;align-items:center;padding:14px 18px;border:1px dashed var(--gold);border-radius:16px;background:var(--card);margin-bottom:6px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px}
+.surah{display:flex;gap:12px;align-items:center;color:var(--ink)}
+.surah:hover{border-color:var(--accent)}
+.num{min-width:36px;height:36px;border-radius:50%;background:var(--soft);color:var(--accent);display:grid;place-items:center;font-weight:600;font-size:.85rem}
+.ar-name{font-family:Amiri,serif;font-size:1.5rem;margin-left:auto;color:var(--accent)}
+.muted{color:var(--muted);font-size:.9rem}
+.opts{display:flex;gap:14px;flex-wrap:wrap;align-items:center;margin:10px 0;font-size:.9rem}
+.opts label{display:flex;gap:5px;align-items:center}
+.ayah{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin:12px 0}
+.ayah-head{display:flex;gap:8px;align-items:center;margin-bottom:8px}
+.ayah-head .num{width:34px;height:34px}
+.ayah-head .tools{margin-left:auto;display:flex;gap:6px}
+.arab{font-family:Amiri,serif;direction:rtl;text-align:right;font-size:var(--arab,2rem);line-height:2.1;margin:6px 0 10px}
+.tr{margin:6px 0}
+.tr b{font-size:.72rem;letter-spacing:.05em;color:var(--accent);text-transform:uppercase;display:block}
+details{margin-top:8px;border-top:1px dashed var(--line);padding-top:8px}
+summary{cursor:pointer;color:var(--accent);font-weight:500}
+.tf-body{white-space:pre-line;margin:8px 0 2px}
+.tf-body.rtl{direction:rtl;text-align:right;font-family:Amiri,serif;font-size:1.3rem;line-height:2}
+.tf-src{font-size:.78rem;color:var(--muted);margin-top:6px}
+.chip{display:inline-block;padding:3px 11px;margin:3px 4px 3px 0;border-radius:99px;background:var(--soft);color:var(--accent);font-size:.82rem}
+.hadith{border-left:3px solid var(--accent);padding:8px 12px;margin:10px 0;background:var(--soft);border-radius:0 12px 12px 0}
+.hadith .arab{font-size:1.4rem;line-height:2}
+.bismillah{text-align:center;font-family:Amiri,serif;font-size:2rem;margin:20px 0}
+h1,h2{margin:.4em 0}
+.err{padding:12px;border:1px solid #c0392b;border-radius:12px;color:#c0392b}
+.info{padding:14px;border:1px solid var(--gold);border-radius:12px;background:var(--card)}
+.info code{background:var(--soft);padding:1px 6px;border-radius:6px}
+footer{max-width:980px;margin:30px auto;padding:0 16px 30px;color:var(--muted);font-size:.82rem}
+.pager{display:flex;justify-content:space-between;margin:20px 0}
+</style>
+</head>
+<body>
+<header>
+  <div class="bar">
+    <a class="brand" href="#/">Tadabbur <small>تدبر</small></a>
+    <nav id="nav"></nav>
+    <button id="btnTheme" title="Mode gelap/terang">🌓</button>
+  </div>
+</header>
+<main id="app">Memuat…</main>
+<footer>
+  <b>Sumber data.</b> Teks ayat dan terjemah Indonesia: Kementerian Agama RI (<a href="https://quran.kemenag.go.id/" target="_blank" rel="noopener">quran.kemenag.go.id</a>).
+  Kitab tafsir dari <a href="https://github.com/spa5k/tafsir_api" target="_blank" rel="noopener">Tafsir API (spa5k)</a>, yang bersumber dari <a href="https://qul.tarteel.ai/resources/tafsir" target="_blank" rel="noopener">QUL (Tarteel)</a> dan <a href="https://www.altafsir.com/" target="_blank" rel="noopener">altafsir.com</a>; sumber tiap edisi tampil di bawah teks tafsir.
+  Terjemah Inggris (opsional): Sahih International via <a href="https://alquran.cloud/api" target="_blank" rel="noopener">AlQuran Cloud</a>.
+  Hadits dari <a href="https://github.com/fawazahmed0/hadith-api" target="_blank" rel="noopener">hadith-api</a>.
+  Pemetaan tema &amp; hadits terkait bersifat kurasi awal dan perlu diverifikasi oleh ahli sebelum dijadikan rujukan.
+</footer>
+
+<script>
+/* ================== KONFIGURASI ================== */
+const KEMENAG_FILE = "data/kemenag/quran.json";   // dibuat oleh ambil_kemenag.py
+const ALQ = "https://api.alquran.cloud/v1";       // hanya untuk terjemah Inggris (opsional)
+const HADITH_CDN = "https://cdn.jsdelivr.net/gh/fawazahmed0/hadith-api@1/editions";
+const TAFSIR_BASE = "https://cdn.jsdelivr.net/gh/spa5k/tafsir_api@v1.2.3/tafsir";
+const JAWA_URL = "data/jawa.json";   // opsional: {"1:1":"teks", ...}
+const TEMA_URL = "data/tema.json";   // opsional: menggantikan tema bawaan
+
+/* ================== KITAB TAFSIR ================== */
+const TAFSIR = [
+ {slug:"in-tafsir-jalalayn",          nama:"Tafsir Jalalain",            grup:"Indonesia", rtl:false, sumber:"QUL (Tarteel) · al-Mahalli & as-Suyuthi"},
+ {slug:"id-tafsir-as-saadi",          nama:"Tafsir as-Sa'di",            grup:"Indonesia", rtl:false, sumber:"QUL (Tarteel) · Abdurrahman as-Sa'di"},
+ {slug:"indonesian-mokhtasar",        nama:"Tafsir al-Mukhtashar",       grup:"Indonesia", rtl:false, sumber:"QUL (Tarteel) · Markaz Tafsir li ad-Dirasat al-Qur'aniyyah"},
+ {slug:"ar-tafsir-ibn-kathir",        nama:"Tafsir Ibnu Katsir",         grup:"Arab",      rtl:true,  sumber:"QUL (Tarteel) · Ibnu Katsir"},
+ {slug:"ar-tafsir-al-jalalayn",       nama:"Tafsir Jalalain",            grup:"Arab",      rtl:true,  sumber:"QUL (Tarteel) · al-Mahalli & as-Suyuthi"},
+ {slug:"ar-tafsir-al-tabari",         nama:"Tafsir ath-Thabari",         grup:"Arab",      rtl:true,  sumber:"QUL (Tarteel) · Ibnu Jarir ath-Thabari"},
+ {slug:"ar-tafseer-al-qurtubi",       nama:"Tafsir al-Qurthubi",         grup:"Arab",      rtl:true,  sumber:"QUL (Tarteel) · al-Qurthubi"},
+ {slug:"ar-tafsir-al-baghawi",        nama:"Tafsir al-Baghawi",          grup:"Arab",      rtl:true,  sumber:"QUL (Tarteel) · al-Baghawi"},
+ {slug:"al-kashshaf-al-zamakhshari",  nama:"al-Kasysyaf",                grup:"Arab",      rtl:true,  sumber:"QUL (Tarteel) · az-Zamakhsyari"},
+ {slug:"tafsir-al-razi",              nama:"Mafatih al-Ghaib (ar-Razi)", grup:"Arab",      rtl:true,  sumber:"QUL (Tarteel) · Fakhruddin ar-Razi"},
+ {slug:"tafsir-al-baydawi",           nama:"Tafsir al-Baidhawi",         grup:"Arab",      rtl:true,  sumber:"QUL (Tarteel) · al-Baidhawi"},
+ {slug:"ar-tafseer-tahrir-al-tanwir", nama:"at-Tahrir wa at-Tanwir",     grup:"Arab",      rtl:true,  sumber:"QUL (Tarteel) · Ibnu 'Asyur"},
+ {slug:"ar-tafseer-al-saddi",         nama:"Tafsir as-Sa'di",            grup:"Arab",      rtl:true,  sumber:"QUL (Tarteel) · Abdurrahman as-Sa'di"},
+ {slug:"ar-tafsir-muyassar",          nama:"at-Tafsir al-Muyassar",      grup:"Arab",      rtl:true,  sumber:"QUL (Tarteel) · Kompleks Raja Fahd"},
+ {slug:"ar-tafsir-al-wasit",          nama:"at-Tafsir al-Wasith",        grup:"Arab",      rtl:true,  sumber:"QUL (Tarteel) · Thanthawi"},
+ {slug:"en-tafisr-ibn-kathir",        nama:"Tafsir Ibn Kathir",          grup:"Inggris",   rtl:false, sumber:"QUL (Tarteel) · Ibn Kathir (terj. Inggris)"},
+ {slug:"en-al-jalalayn",              nama:"Tafsir al-Jalalayn",         grup:"Inggris",   rtl:false, sumber:"altafsir.com · al-Mahalli & as-Suyuthi"},
+];
+
+/* ================== TEMA BAWAAN (kurasi awal) ==================
+   Format data/tema.json (jika ingin diganti):
+   [{"id":"sabar","nama":"Sabar","ikon":"🌿","ayat":["2:153","2:155-157"],"hadits":[{"k":"muslim","n":2999}]}] */
+const TEMA_DEFAULT = [
+ {id:"sabar",nama:"Sabar",ikon:"🌿",ayat:["2:153","2:155-157","3:200","39:10"],hadits:[{k:"muslim",n:2999},{k:"bukhari",n:5641}]},
+ {id:"ilmu",nama:"Ilmu & Belajar",ikon:"📚",ayat:["96:1-5","58:11","20:114","39:9"],hadits:[{k:"bukhari",n:5027}]},
+ {id:"amanah",nama:"Amanah",ikon:"🤝",ayat:["4:58","23:8","33:72"],hadits:[]},
+ {id:"birrul-walidain",nama:"Berbakti kepada Orang Tua",ikon:"🏡",ayat:["17:23-24","31:14","46:15"],hadits:[]},
+ {id:"syukur",nama:"Syukur",ikon:"🌸",ayat:["14:7","31:12","2:152"],hadits:[{k:"muslim",n:2999}]},
+ {id:"tawakal",nama:"Tawakal",ikon:"🕊️",ayat:["3:159","65:3","11:123"],hadits:[]},
+ {id:"taubat",nama:"Taubat & Ampunan",ikon:"💧",ayat:["39:53","66:8","24:31"],hadits:[]},
+ {id:"keadilan",nama:"Keadilan",ikon:"⚖️",ayat:["4:135","5:8","16:90"],hadits:[]},
+ {id:"persaudaraan",nama:"Persaudaraan & Akhlak Sosial",ikon:"🫱🏽‍🫲🏼",ayat:["49:10","49:11-13"],hadits:[{k:"bukhari",n:13},{k:"bukhari",n:6018}]},
+ {id:"doa",nama:"Doa",ikon:"🤲",ayat:["2:186","40:60","2:201"],hadits:[]},
+ {id:"niat",nama:"Niat & Keikhlasan",ikon:"✨",ayat:["98:5","39:2"],hadits:[{k:"bukhari",n:1}]},
+];
+let TEMA = TEMA_DEFAULT;
+const ayahThemes = {};
+function parseRef(ref){
+  const [s,r] = ref.split(":"); const [a,b] = r.split("-");
+  return {s:+s, from:+a, to:+(b||a)};
+}
+function buildThemeIndex(){
+  for(const k in ayahThemes) delete ayahThemes[k];
+  TEMA.forEach(t => (t.ayat||[]).forEach(ref => {
+    const {s,from,to} = parseRef(ref);
+    for(let i=from;i<=to;i++){ (ayahThemes[s+":"+i] ||= []).push(t); }
+  }));
+}
+async function loadTema(){
+  try{
+    const r = await fetch(TEMA_URL);
+    if(r.ok){ const j = await r.json(); if(Array.isArray(j) && j.length) TEMA = j; }
+  }catch{}
+  buildThemeIndex();
+}
+
+/* ================== UTIL ================== */
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const store = {
+  get(k,d){ try{ const v = localStorage.getItem(k); return v===null?d:JSON.parse(v);}catch{return d;} },
+  set(k,v){ try{ localStorage.setItem(k,JSON.stringify(v)); }catch{} }
+};
+const cache = {};
+async function getJSON(url){
+  if(cache[url]) return cache[url];
+  const r = await fetch(url);
+  if(!r.ok) throw new Error("Gagal memuat ("+r.status+"): "+url);
+  return (cache[url] = await r.json());
+}
+let prefs = Object.assign({id:true,en:false,jw:false,tafsir:true,arab:32,tf:"in-tafsir-jalalayn"}, store.get("prefs",{}));
+const savePrefs = () => store.set("prefs", prefs);
+let bookmarks = store.get("bm", []);
+function applyTheme(){
+  const t = store.get("theme", matchMedia("(prefers-color-scheme: dark)").matches ? "dark":"light");
+  document.documentElement.dataset.theme = t;
+}
+$("#btnTheme").onclick = () => {
+  const t = document.documentElement.dataset.theme === "dark" ? "light":"dark";
+  store.set("theme", t); applyTheme();
+};
+applyTheme();
+document.documentElement.style.setProperty("--arab", prefs.arab+"px");
+const curTafsir = () => TAFSIR.find(t=>t.slug===prefs.tf) || TAFSIR[0];
+
+/* ================== DATA KEMENAG ================== */
+let QURAN;
+function loadQuran(){
+  return QURAN ||= getJSON(KEMENAG_FILE).catch(e => { QURAN = null; throw e; });
+}
+async function listSurah(){ return (await loadQuran()).surah; }
+async function loadSurah(n){
+  const q = await loadQuran();
+  const s = q.surah.find(x => x.nomor === n);
+  if(!s) throw new Error("Surah "+n+" tidak ditemukan.");
+  return { meta:{number:n, latin:s.latin||("Surah "+n), arab:s.arab||"", arti:s.arti||"", tempat:s.tempat||"", jumlah:s.ayat.length}, ayat:s.ayat, en:undefined };
+}
+async function ensureEn(S){
+  if(prefs.en && S.en===undefined){
+    try{ S.en = (await getJSON(`${ALQ}/surah/${S.meta.number}/en.sahih`)).data.ayahs.map(a=>a.text); }
+    catch{ S.en = null; }
+  }
+}
+const stripDia = s => s.replace(/[\u064B-\u065F\u0670\u06D6-\u06ED\u0640]/g,"").replace(/[ٱأإآ]/g,"ا");
+function arabText(sNo, a){
+  const w = a.arab.trim().split(/\s+/);
+  if(sNo!==1 && sNo!==9 && a.no===1 && w.length>4 && stripDia(w[0])==="بسم") return w.slice(4).join(" ");
+  return a.arab;
+}
+let jawaData;
+async function loadJawa(){
+  if(jawaData !== undefined) return jawaData;
+  try{ jawaData = await getJSON(JAWA_URL); }catch{ jawaData = null; }
+  return jawaData;
+}
+
+/* ---- Tafsir ---- */
+function normTafsir(j){
+  const out = {};
+  const put = (n,t) => { if(n!=null && t!=null && String(t).trim()!=="") out[+n] = String(t); };
+  const ayahNo = x => x.ayah ?? x.ayah_number ?? x.verse_number ?? x.numberInSurah ??
+                      (typeof x.ayah_key==="string" ? x.ayah_key.split(":")[1] : undefined) ?? x.number;
+  const walk = v => {
+    if(Array.isArray(v)){
+      v.forEach(x => {
+        if(x && typeof x==="object"){
+          const n = ayahNo(x), t = x.text ?? x.tafsir ?? x.content;
+          if(n!=null && t!==undefined) put(n,t); else walk(Object.values(x));
+        }
+      });
+    } else if(v && typeof v==="object"){
+      const keys = Object.keys(v);
+      if(keys.length && keys.every(k=>/^\d+$/.test(k)) && typeof v[keys[0]]==="string"){ keys.forEach(k=>put(k,v[k])); return; }
+      for(const k of ["ayahs","tafsir","data","verses","result"]){
+        if(v[k]!==undefined){ walk(v[k]); if(Object.keys(out).length) return; }
+      }
+    }
+  };
+  walk(j);
+  return out;
+}
+function cleanText(s){
+  const html = String(s).replace(/<br\s*\/?>/gi,"\n").replace(/<\/(p|div|h\d)>/gi,"\n\n");
+  const doc = new DOMParser().parseFromString(html,"text/html");
+  return (doc.body.textContent||"").replace(/\n{3,}/g,"\n\n").trim();
+}
+const tfCache = {};
+function getTafsirSurah(ed, s){
+  const key = ed.slug+"/"+s;
+  if(tfCache[key]) return tfCache[key];
+  return (tfCache[key] = (async () => {
+    if(ed.file){
+      const all = await getJSON(ed.file), out = {};
+      for(const k in all){ const [ss,aa] = k.split(":"); if(+ss===s) out[+aa] = String(all[k]); }
+      return out;
+    }
+    return normTafsir(await getJSON(`${TAFSIR_BASE}/${ed.slug}/${s}.json`));
+  })().catch(e => { delete tfCache[key]; throw e; }));
+}
+async function fillTafsir(d){
+  const body = d.querySelector(".tf-body");
+  if(d.dataset.done === prefs.tf) return;
+  const ed = curTafsir(), s = +d.dataset.s, a = +d.dataset.a;
+  body.className = "tf-body" + (ed.rtl?" rtl":"");
+  body.textContent = "Memuat tafsir…";
+  try{
+    const m = await getTafsirSurah(ed, s);
+    const t = m[a];
+    body.textContent = t ? cleanText(t) : "Tidak ada teks tersendiri untuk ayat ini pada kitab ini (kemungkinan dibahas bersama ayat lain, atau memang tidak ada).";
+    d.querySelector(".tf-src").textContent = ed.nama+" · "+ed.sumber;
+    d.dataset.done = prefs.tf;
+  }catch(e){
+    body.textContent = "Tafsir ini belum tersedia untuk surah ini atau gagal dimuat.";
+  }
+}
+
+/* ================== RENDER AYAT ================== */
+function ayahHTML(S, i, jawa){
+  const a = S.ayat[i];
+  const sNo = S.meta.number, aNo = a.no, key = sNo+":"+aNo;
+  const en = S.en?.[i];
+  const jw = jawa?.[key];
+  const bm = bookmarks.includes(key);
+  const themes = (ayahThemes[key]||[]).map(t=>`<a class="chip" href="#/tema/${esc(t.id)}">#${esc(t.nama)}</a>`).join("");
+  return `<article class="ayah" id="a${aNo}">
+    <div class="ayah-head"><span class="num">${aNo}</span>
+      <span class="muted">${esc(S.meta.latin)} ${key}</span>
+      <span class="tools">
+        <button data-bm="${key}" title="Bookmark">${bm?"★":"☆"}</button>
+        <button data-last="${key}" title="Tandai terakhir dibaca">📌</button>
+      </span></div>
+    <div class="arab">${esc(arabText(sNo,a))}</div>
+    ${prefs.id&&a.terjemah?`<div class="tr"><b>Indonesia (Kemenag)</b>${esc(a.terjemah)}</div>`:""}
+    ${prefs.en&&en?`<div class="tr"><b>English (Sahih International)</b>${esc(en)}</div>`:""}
+    ${prefs.jw?`<div class="tr"><b>Basa Jawa</b>${jw?esc(jw):'<span class="muted">Data terjemah Jawa belum tersedia (lihat data/jawa.json).</span>'}</div>`:""}
+    ${prefs.tafsir?`<details class="tf" data-s="${sNo}" data-a="${aNo}"><summary>Tafsir · ${esc(curTafsir().nama)}</summary>
+        <div class="tf-body"></div><div class="tf-src"></div></details>`:""}
+    ${themes?`<div>${themes}</div>`:""}
+  </article>`;
+}
+function optsHTML(){
+  const groups = {};
+  TAFSIR.forEach(t => (groups[t.grup] ||= []).push(t));
+  const sel = Object.entries(groups).map(([g,arr]) =>
+    `<optgroup label="${esc(g)}">${arr.map(t=>`<option value="${esc(t.slug)}" ${t.slug===prefs.tf?"selected":""}>${esc(t.nama)}</option>`).join("")}</optgroup>`).join("");
+  return `<div class="opts card">
+    <label><input type="checkbox" data-p="id" ${prefs.id?"checked":""}> Terjemah Indonesia</label>
+    <label><input type="checkbox" data-p="en" ${prefs.en?"checked":""}> English</label>
+    <label><input type="checkbox" data-p="jw" ${prefs.jw?"checked":""}> Jawa</label>
+    <label><input type="checkbox" data-p="tafsir" ${prefs.tafsir?"checked":""}> Tafsir</label>
+    <label>Kitab <select data-tf>${sel}</select></label>
+    <label>Arab <input type="range" min="22" max="56" value="${prefs.arab}" data-size></label>
+  </div>`;
+}
+function bindOpts(rerender){
+  document.querySelectorAll("[data-p]").forEach(el => el.onchange = async () => {
+    prefs[el.dataset.p] = el.checked; savePrefs();
+    if(el.dataset.p==="jw" && el.checked) await loadJawa();
+    rerender();
+  });
+  const tf = document.querySelector("[data-tf]");
+  if(tf) tf.onchange = () => { prefs.tf = tf.value; savePrefs(); rerender(); };
+  const sz = document.querySelector("[data-size]");
+  if(sz) sz.oninput = () => { prefs.arab=+sz.value; savePrefs(); document.documentElement.style.setProperty("--arab", prefs.arab+"px"); };
+  document.querySelectorAll("[data-bm]").forEach(b => b.onclick = () => {
+    const k=b.dataset.bm; bookmarks = bookmarks.includes(k)? bookmarks.filter(x=>x!==k) : [...bookmarks,k];
+    store.set("bm",bookmarks); b.textContent = bookmarks.includes(k)?"★":"☆";
+  });
+  document.querySelectorAll("[data-last]").forEach(b => b.onclick = () => {
+    store.set("last", b.dataset.last); b.textContent="✅"; setTimeout(()=>b.textContent="📌",1200);
+  });
+}
+document.addEventListener("toggle", e => {
+  const d = e.target;
+  if(d.matches && d.matches("details.tf") && d.open) fillTafsir(d);
+}, true);
+
+/* ================== HALAMAN ================== */
+const app = $("#app");
+function setNav(active){
+  $("#nav").innerHTML = [["#/","Beranda","home"],["#/mushaf","Mushaf","surah"],["#/tema","Tema","tema"],["#/cari","Cari","cari"],["#/bookmark","Bookmark","bm"]]
+    .map(([h,t,k])=>`<a href="${h}" class="${active===k?"on":""}">${t}</a>`).join("");
+}
+
+async function pageHome(){
+  setNav("home");
+  const last = store.get("last", null);
+  app.innerHTML = `
+  <section class="hero">
+    <div class="hero-ar">تدبّر</div>
+    <h1>Tadabbur</h1>
+    <p>Membaca, merenungi, dan menelaah Al-Qur'an: teks dan terjemah Kemenag, kitab tafsir klasik, hadits terkait, dan ayat berdasarkan tema.</p>
+    <form id="hq"><input type="search" id="hqi" placeholder="Cari kata dalam terjemah… mis. sabar, ilmu"><button>Cari</button></form>
+    <div class="cta"><a class="btn gold" href="#/mushaf">Mulai Membaca</a><a class="btn ghost" href="#/tema">Jelajahi Tema</a></div>
+  </section>
+
+  ${last?`<div class="resume"><span style="font-size:1.5rem">📖</span><div style="flex:1"><b>Lanjutkan membaca</b><div class="muted">Terakhir ditandai di ${esc(last)}</div></div><a class="btn gold" href="#/surah/${esc(last.split(":")[0])}/${esc(last.split(":")[1])}">Lanjut</a></div>`:""}
+
+  <div class="stats">
+    <div class="stat"><b>114</b><span>Surah</span></div>
+    <div class="stat"><b>6.236</b><span>Ayat</span></div>
+    <div class="stat"><b>${TAFSIR.length}</b><span>Kitab tafsir</span></div>
+    <div class="stat"><b>${TEMA.length}</b><span>Tema</span></div>
+  </div>
+
+  <h2 class="sec-title">Apa yang bisa kamu lakukan</h2>
+  <div class="feat">
+    <a href="#/mushaf"><span class="ic">📖</span><b>Mushaf Digital</b><span>114 surah dengan teks dan terjemah Kemenag, serta terjemah Inggris dan Jawa (opsional).</span></a>
+    <a href="#/mushaf"><span class="ic">🕌</span><b>Tafsir Klasik</b><span>Jalalain, Ibnu Katsir, ath-Thabari, al-Qurthubi, Ibnu 'Asyur, dan lainnya.</span></a>
+    <a href="#/tema"><span class="ic">🧭</span><b>Ayat per Tema</b><span>Telusuri ayat berdasarkan tema beserta hadits yang terkait.</span></a>
+    <a href="#/cari"><span class="ic">🔎</span><b>Pencarian</b><span>Cari ayat dari kata kunci dalam terjemah Indonesia.</span></a>
+  </div>
+
+  <h2 class="sec-title">Mulai dari sebuah tema</h2>
+  <div>${TEMA.map(t=>`<a class="chip" style="font-size:.95rem;padding:6px 14px" href="#/tema/${esc(t.id)}">${esc(t.ikon||"•")} ${esc(t.nama)}</a>`).join("")}</div>`;
+  $("#hq").onsubmit = e => { e.preventDefault(); const v=$("#hqi").value.trim(); location.hash = v ? "#/cari/"+encodeURIComponent(v) : "#/cari"; };
+}
+
+async function pageMushaf(){
+  setNav("surah");
+  const list = await listSurah();
+  app.innerHTML = `
+    <h1>Mushaf</h1>
+    <input type="search" id="q" placeholder="Filter surah… (nama / nomor)" style="width:100%;margin:8px 0 14px">
+    <div class="grid" id="grid"></div>`;
+  const draw = f => {
+    const x = f.toLowerCase();
+    $("#grid").innerHTML = list.filter(s => !x || String(s.nomor)===x || (s.latin||"").toLowerCase().includes(x) || (s.arti||"").toLowerCase().includes(x))
+      .map(s=>`<a class="card surah" href="#/surah/${s.nomor}"><span class="num">${s.nomor}</span>
+        <div><div>${esc(s.latin||"Surah "+s.nomor)}</div><div class="muted">${esc(s.arti||"")}${s.arti?" · ":""}${s.ayat.length} ayat</div></div>
+        <span class="ar-name">${esc((s.arab||"").replace(/^سورة\s*/,""))}</span></a>`).join("");
+  };
+  draw(""); $("#q").oninput = e => draw(e.target.value.trim());
+}
+
+async function pageSurah(n, focus){
+  setNav("surah");
+  app.innerHTML = "Memuat surah…";
+  const S = await loadSurah(n);
+  const jawa = prefs.jw ? await loadJawa() : null;
+  const render = async () => {
+    await ensureEn(S);
+    const bis = (n!==1 && n!==9) ? `<div class="bismillah">بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ</div>` : "";
+    app.innerHTML = `
+      <p><a href="#/mushaf">← Daftar surah</a></p>
+      <h1>${n}. ${esc(S.meta.latin)} <span class="ar-name" style="float:right">${esc(S.meta.arab)}</span></h1>
+      <div class="muted">${esc(S.meta.arti)}${S.meta.arti&&S.meta.tempat?" · ":""}${esc(S.meta.tempat)}${(S.meta.arti||S.meta.tempat)?" · ":""}${S.meta.jumlah} ayat</div>
+      ${optsHTML()}${bis}
+      ${S.ayat.map((_,i)=>ayahHTML(S,i,jawa)).join("")}
+      <div class="pager">
+        ${n>1?`<a href="#/surah/${n-1}">← Surah ${n-1}</a>`:"<span></span>"}
+        ${n<114?`<a href="#/surah/${n+1}">Surah ${n+1} →</a>`:"<span></span>"}
+      </div>`;
+    bindOpts(render);
+    if(focus){ document.getElementById("a"+focus)?.scrollIntoView({block:"start"}); }
+  };
+  await render();
+}
+
+async function pageTemaList(){
+  setNav("tema");
+  app.innerHTML = `<h1>Ayat Berdasarkan Tema</h1><p class="muted">Kumpulan ayat per tema beserta hadits terkait.</p>
+    <div class="grid">${TEMA.map(t=>`<a class="card" href="#/tema/${esc(t.id)}"><span style="font-size:1.5rem">${esc(t.ikon||"•")}</span> <b>${esc(t.nama)}</b><div class="muted">${(t.ayat||[]).map(esc).join(", ")}</div></a>`).join("")}</div>`;
+}
+
+async function loadHadith(k, n){
+  const out = {};
+  for(const [lang,ed] of [["ar","ara-"+k],["id","ind-"+k],["en","eng-"+k]]){
+    try{
+      const j = await getJSON(`${HADITH_CDN}/${ed}/${n}.json`);
+      const h = j.hadiths?.[0] ?? j;
+      out[lang] = h.text;
+    }catch{}
+  }
+  return out;
+}
+const NAMA_KOLEKSI = {bukhari:"Shahih al-Bukhari", muslim:"Shahih Muslim"};
+
+async function pageTema(id){
+  setNav("tema");
+  const t = TEMA.find(x=>x.id===id);
+  if(!t){ app.innerHTML = `<div class="err">Tema tidak ditemukan.</div>`; return; }
+  app.innerHTML = `<h1>${esc(t.ikon||"")} ${esc(t.nama)}</h1><p><a href="#/tema">← Semua tema</a></p><div id="body">Memuat…</div>`;
+  const jawa = prefs.jw ? await loadJawa() : null;
+  const render = async () => {
+    let html = optsHTML() + "<h2>Ayat</h2>";
+    for(const ref of (t.ayat||[])){
+      const {s,from,to} = parseRef(ref);
+      const S = await loadSurah(s);
+      await ensureEn(S);
+      for(let a=from;a<=to;a++){
+        const i = S.ayat.findIndex(x=>x.no===a);
+        if(i>=0) html += ayahHTML(S, i, jawa);
+      }
+    }
+    html += "<h2>Hadits Terkait</h2>";
+    if(!(t.hadits||[]).length) html += `<p class="muted">Belum ada hadits yang dipetakan untuk tema ini.</p>`;
+    for(const h of (t.hadits||[])){
+      const d = await loadHadith(h.k,h.n);
+      html += `<div class="hadith"><b>${esc(NAMA_KOLEKSI[h.k]||h.k)} no. ${esc(h.n)}</b>
+        ${d.ar?`<div class="arab">${esc(d.ar)}</div>`:""}
+        ${prefs.id&&d.id?`<div class="tr"><b>Indonesia</b>${esc(d.id)}</div>`:""}
+        ${prefs.en&&d.en?`<div class="tr"><b>English</b>${esc(d.en)}</div>`:""}
+        ${!d.ar&&!d.id&&!d.en?'<span class="muted">Teks hadits gagal dimuat.</span>':""}</div>`;
+    }
+    $("#body").innerHTML = html; bindOpts(render);
+  };
+  await render();
+}
+
+async function pageSearch(q){
+  setNav("cari");
+  app.innerHTML = `<h1>Cari Ayat</h1>
+    <form id="f" style="display:flex;gap:8px"><input type="search" id="q" placeholder="Kata kunci (terjemah Indonesia), mis. sabar" value="${esc(q||"")}" style="flex:1"><button>Cari</button></form>
+    <div id="res" style="margin-top:14px"></div>`;
+  $("#f").onsubmit = e => { e.preventDefault(); const v=$("#q").value.trim(); location.hash = "#/cari/"+encodeURIComponent(v); };
+  if(!q) return;
+  $("#res").textContent = "Mencari…";
+  const list = await listSurah();
+  const terms = q.toLowerCase().split(/\s+/).filter(Boolean);
+  const hits = [];
+  for(const s of list){
+    for(const a of s.ayat){
+      const t = a.terjemah.toLowerCase();
+      if(terms.every(w => t.includes(w))) hits.push([s,a]);
+    }
+  }
+  $("#res").innerHTML = `<p class="muted">${hits.length} hasil${hits.length>50?" (50 pertama)":""}</p>` +
+    hits.slice(0,50).map(([s,a])=>`<a class="card" style="display:block;margin:8px 0;color:var(--ink)" href="#/surah/${s.nomor}/${a.no}">
+      <b>${esc(s.latin||"Surah "+s.nomor)} ${s.nomor}:${a.no}</b><div>${esc(a.terjemah)}</div></a>`).join("");
+}
+
+async function pageBookmark(){
+  setNav("bm");
+  app.innerHTML = `<h1>Bookmark</h1>` + (bookmarks.length ? bookmarks.map(k=>{
+    const [s,a]=k.split(":"); return `<a class="card" style="display:block;margin:8px 0" href="#/surah/${esc(s)}/${esc(a)}">Surah ${esc(s)} ayat ${esc(a)}</a>`;
+  }).join("") : `<p class="muted">Belum ada bookmark. Klik ☆ pada ayat untuk menyimpan.</p>`);
+}
+
+/* ================== ROUTER ================== */
+let temaReady = loadTema();
+async function route(){
+  await temaReady;
+  const p = location.hash.replace(/^#\/?/,"").split("/").filter(Boolean);
+  try{
+    if(!p.length) await pageHome();
+    else if(p[0]==="mushaf") await pageMushaf();
+    else if(p[0]==="surah") await pageSurah(+p[1], p[2]);
+    else if(p[0]==="tema") p[1] ? await pageTema(p[1]) : await pageTemaList();
+    else if(p[0]==="cari") await pageSearch(p[1]?decodeURIComponent(p[1]):"");
+    else if(p[0]==="bookmark") await pageBookmark();
+    else await pageHome();
+    if(!(p[0]==="surah"&&p[2])) window.scrollTo(0,0);
+  }catch(e){
+    if(String(e.message).includes("data/kemenag")){
+      app.innerHTML = `<div class="info"><b>Data Kemenag belum dipasang.</b><p>Jalankan <code>python ambil_kemenag.py</code> di komputermu, lalu upload folder <code>data</code> (berisi <code>kemenag/quran.json</code>) ke repository bersama <code>index.html</code>.</p></div>`;
+    } else {
+      app.innerHTML = `<div class="err">Terjadi kesalahan: ${esc(e.message)}<br>Periksa koneksi internet lalu muat ulang.</div>`;
+    }
+  }
+}
+addEventListener("hashchange", route);
+route();
+</script>
+</body>
+</html>
